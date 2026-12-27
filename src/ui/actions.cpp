@@ -8,6 +8,7 @@
 #include <filesystem>
 
 #include "ui/app.h"
+#include "ui/update.h"
 
 namespace velin::ui {
 namespace {
@@ -322,6 +323,22 @@ void RemoveBook() {
         });
     });
     Refresh();
+}
+
+void MoreMenu(D2D1_RECT_F anchor) {
+    HMENU menu = CreatePopupMenu();
+    AppendMenuW(menu, MF_STRING, 1, L"Rechercher une mise à jour…");
+    AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
+    AppendMenuW(menu, MF_STRING | MF_GRAYED, 2, L"Vélin " VELIN_VERSION);
+    POINT p{Px(anchor.right), Px(anchor.bottom + 4)};
+    ClientToScreen(app->hwnd, &p);
+    const int pick = TrackPopupMenuEx(menu, TPM_RETURNCMD | TPM_NONOTIFY | TPM_RIGHTALIGN | TPM_TOPALIGN, p.x, p.y, app->hwnd, nullptr);
+    DestroyMenu(menu);
+    if (pick == 1 && update::Check(app->hwnd, {L"Vélin", L"Velin", VELIN_VERSION}))
+        WithoutChanges([] {
+            update::InstallOnExit();
+            DestroyWindow(app->hwnd);
+        });
 }
 
 void ExportMenu(std::vector<std::wstring> ids, D2D1_RECT_F anchor) {

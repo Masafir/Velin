@@ -139,6 +139,7 @@ void Do(Act act, int index) {
     case Act::Add: PickFiles(); break;
     case Act::ExportAll: ExportMenu(AllIds(), area); break;
     case Act::ServerToggle: ToggleServer(); break;
+    case Act::Menu: MoreMenu(area); break;
     case Act::CopyUrl: CopyUrl(); break;
     case Act::Book:
         if (size_t(index) < app->books.size()) {

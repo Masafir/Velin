@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(Velin VERSION 1.0.0 LANGUAGES CXX RC)
+project(Velin VERSION 1.1.0 LANGUAGES CXX RC)
 if(NOT WIN32 OR NOT MSVC)
   message(FATAL_ERROR "Windows et MSVC sont requis")
 endif()
@@ -46,13 +46,15 @@ add_executable(Velin WIN32
   src/ui/render.cpp
   src/ui/actions.cpp
   src/ui/window.cpp
+  src/ui/update.cpp
   "${CMAKE_CURRENT_BINARY_DIR}/generated/velin.rc"
   app.manifest
 )
 target_compile_options(Velin PRIVATE ${OPTS})
-target_link_libraries(Velin PRIVATE velin_core d2d1 dwrite gdi32 dwmapi comctl32 comdlg32 uxtheme)
+target_compile_definitions(Velin PRIVATE VELIN_VERSION=L"${PROJECT_VERSION}")
+target_link_libraries(Velin PRIVATE delayimp velin_core d2d1 dwrite gdi32 dwmapi comctl32 comdlg32 uxtheme)
 target_link_options(Velin PRIVATE $<$<CONFIG:Release>:/LTCG> /MANIFEST:EMBED
-  /MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/app.manifest)
+  /MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/app.manifest /DELAYLOAD:winhttp.dll /DELAYLOAD:bcrypt.dll)
 
 # Tests en console ; aussi « VelinTests convertir livre.pdf dossier » pour essayer un PDF.
 add_executable(VelinTests tests/tests.cpp)

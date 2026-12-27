@@ -8,16 +8,16 @@
 
 A small native Windows app: drop in an EPUB, a PDF or a CBZ, fix the title and cover, and pick it up from your e-reader, phone or tablet over Wi-Fi or USB. No account, no cloud.
 
-![Version](https://img.shields.io/badge/version-1.0.0-648cff)
+![Version](https://img.shields.io/badge/version-1.1.0-648cff)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D4)
 ![C++](https://img.shields.io/badge/C%2B%2B-20-00599C)
 ![License](https://img.shields.io/badge/license-MIT-38a169)
 
 <br />
 
-[![Download Vélin for Windows](https://img.shields.io/badge/Download-V%C3%A9lin%201.0.0%20for%20Windows-2D68DC?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Masafir/Velin/releases/download/v1.0.0/Velin-1.0.0-Setup.exe)
+[![Download Vélin for Windows](https://img.shields.io/badge/Download-V%C3%A9lin%201.1.0%20for%20Windows-2D68DC?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Masafir/Velin/releases/download/v1.1.0/Velin-1.1.0-Setup.exe)
 
-<sub>Installer, 2.5 MB · [Portable version (zip)](https://github.com/Masafir/Velin/releases/download/v1.0.0/Velin-1.0.0-x64.zip) · [All versions](https://github.com/Masafir/Velin/releases)</sub>
+<sub>Installer, 2.5 MB · [Portable version (zip)](https://github.com/Masafir/Velin/releases/download/v1.1.0/Velin-1.1.0-x64.zip) · [All versions](https://github.com/Masafir/Velin/releases)</sub>
 
 <sub>The interface is in French for now.</sub>
 
@@ -41,11 +41,13 @@ A small native Windows app: drop in an EPUB, a PDF or a CBZ, fix the title and c
 
 Your original files are **never modified**: Vélin works on its own copies.
 
-C++20, Win32, Direct2D and DirectWrite. PDF pages are rendered by the engine built into Windows; PDF text extraction, EPUB, ZIP, QR code and server are part of the app. It needs no .NET, Electron or browser runtime, and does not connect to any online service.
+C++20, Win32, Direct2D and DirectWrite. PDF pages are rendered by the engine built into Windows; PDF text extraction, EPUB, ZIP, QR code and server are part of the app. It needs no .NET, Electron or browser runtime, and does not connect to any online service, except GitHub when you ask it to check for updates.
 
 ## Install
 
-Download **`Velin-1.0.0-Setup.exe`** from the [Releases](https://github.com/Masafir/Velin/releases) page and run it. It installs into your Windows account, without administrator rights, and can add Vélin to “Open with” for EPUB, CBZ and PDF files. Your default apps are not changed. Prefer a portable version? Get `Velin-1.0.0-x64.zip`, unzip it and run `Velin.exe`.
+Download **`Velin-1.1.0-Setup.exe`** from the [Releases](https://github.com/Masafir/Velin/releases) page and run it. It installs into your Windows account, without administrator rights, and can add Vélin to “Open with” for EPUB, CBZ and PDF files. Your default apps are not changed. Prefer a portable version? Get `Velin-1.1.0-x64.zip`, unzip it and run `Velin.exe`.
+
+**Updates:** in the ⋯ menu, click **“Rechercher une mise à jour”** (check for updates). Vélin asks GitHub for the latest version, then downloads it, checks its SHA-256 and installs it if you agree. It never checks on its own.
 
 The first time you open the server, Windows may ask whether to allow Vélin on the network: allow **private networks**.
 

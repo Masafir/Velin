@@ -3,7 +3,7 @@
   #define SourceRoot AddBackslash(SourcePath) + ".."
 #endif
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.1.0"
 #endif
 #ifndef ExePath
   #define ExePath SourceRoot + "\dist\Velin.exe"
@@ -60,7 +60,7 @@ Source: "{#SourceRoot}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{userprograms}\Vélin"; Filename: "{app}\Velin.exe"
-Name: "{userdesktop}\Vélin"; Filename: "{app}\Velin.exe"; Tasks: desktopicon
+Name: "{userdesktop}\Vélin"; Filename: "{app}\Velin.exe"; Tasks: desktopicon; Check: Fresh
 
 [Registry]
 ; Proposé dans « Ouvrir avec », sans remplacer le lecteur par défaut.
@@ -78,3 +78,16 @@ Root: HKCU; Subkey: "Software\Classes\Applications\Velin.exe\SupportedTypes"; Va
 
 [Run]
 Filename: "{app}\Velin.exe"; Description: "Lancer Vélin"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Velin.exe"; Flags: nowait skipifnotsilent; Check: Updating
+
+[Code]
+// Mise à jour lancée depuis l'application : elle se rouvre ensuite, et les choix faits depuis (raccourci, démarrage) sont gardés.
+function Updating(): Boolean;
+begin
+  Result := ExpandConstant('{param:relaunch|0}') = '1';
+end;
+
+function Fresh(): Boolean;
+begin
+  Result := not Updating();
+end;

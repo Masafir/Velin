@@ -7,7 +7,7 @@
 namespace velin::ui {
 namespace {
 
-constexpr wchar_t kPlus = 0xE710, kShare = 0xEDE1, kWifi = 0xE701, kClose = 0xE711, kCopy = 0xE8C8, kBooks = 0xE8F1,
+constexpr wchar_t kMore = 0xE712, kPlus = 0xE710, kShare = 0xEDE1, kWifi = 0xE701, kClose = 0xE711, kCopy = 0xE8C8, kBooks = 0xE8F1,
                   kPicture = 0xE8B9, kDelete = 0xE74D;
 
 ID2D1RenderTarget* rt = nullptr;
@@ -162,7 +162,7 @@ void DrawHeader(float width) {
     const std::wstring server = app->url.empty() ? L"Ouvrir le serveur" : L"Fermer le serveur";
     const wchar_t *add = L"Ajouter des livres", *all = L"Tout exporter";
     const float title = Width(L"Bibliothèque", app->title.Get());
-    float labels = ButtonWidth(add, kPlus) + ButtonWidth(all, kShare) + ButtonWidth(server, kWifi) + 16;
+    float labels = ButtonWidth(add, kPlus) + ButtonWidth(all, kShare) + ButtonWidth(server, kWifi) + ButtonWidth(L"", kMore) + 24;
     const bool narrow = hasBooks && title + labels + 2 * kPad + 24 > width; // icônes seules, avec une info-bulle
     float right = width - kPad;
     auto put = [&](std::wstring label, wchar_t glyph, Act a, Style style, bool enabled, std::wstring tip) {
@@ -174,6 +174,7 @@ void DrawHeader(float width) {
         Button(Rect(right - w, y, right, y + kButton), label, glyph, a, style, enabled, std::move(tip));
         right -= w + 8;
     };
+    put(L"", kMore, Act::Menu, Style::Normal, true, L"Menu");
     if (hasBooks) {
         // Une seule action principale à la fois : « Enregistrer » quand un livre est ouvert.
         put(server, kWifi, Act::ServerToggle, app->url.empty() && app->selected.empty() ? Style::Primary : Style::Normal, true, L"");

@@ -50,6 +50,7 @@ enum class Act {
     PanelSave,
     PanelExport,
     PanelRemove,
+    Menu,
 };
 
 struct Hit {
@@ -157,6 +158,7 @@ void WithoutChanges(std::function<void()> then); // propose d'abord d'enregistre
 void PickCover();
 void SaveBook(std::function<void()> then = {});
 void RemoveBook();
+void MoreMenu(D2D1_RECT_F anchor);
 void ExportMenu(std::vector<std::wstring> ids, D2D1_RECT_F anchor);
 const Book* Selected();
 bool Changed();

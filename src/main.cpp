@@ -4,6 +4,7 @@
 #include <shellapi.h>
 
 #include "ui/app.h"
+#include "ui/update.h"
 
 // Velin.exe [livre…] : importe les fichiers donnés, dans la fenêtre déjà ouverte s'il y en a une.
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
@@ -19,6 +20,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         LocalFree(argv);
     }
     int code = velin::ui::Run(files);
+    update::LaunchInstaller();
     CoUninitialize();
     return code;
 }
