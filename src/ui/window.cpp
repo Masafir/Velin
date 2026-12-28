@@ -140,6 +140,7 @@ void Do(Act act, int index) {
     case Act::ExportAll: ExportMenu(AllIds(), area); break;
     case Act::ServerToggle: ToggleServer(); break;
     case Act::Menu: MoreMenu(area); break;
+    case Act::Update: SearchUpdate(); break;
     case Act::CopyUrl: CopyUrl(); break;
     case Act::Book:
         if (size_t(index) < app->books.size()) {
@@ -465,6 +466,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             Refresh();
         }
         return 0;
+    case kNewVersion: Refresh(); return 0;
     case kResult: {
         for (;;) {
             std::function<void()> work;
@@ -599,6 +601,7 @@ int Run(const std::vector<std::wstring>& files) {
             SetWindowPlacement(app->hwnd, &place);
     }
     ShowWindow(app->hwnd, place.showCmd == SW_SHOWMAXIMIZED ? SW_SHOWMAXIMIZED : SW_SHOWNORMAL);
+    WatchUpdates();
     if (app->library->Repaired())
         Toast(L"L'index de la bibliothèque était abîmé : il a été reconstruit");
     if (!files.empty())

@@ -27,6 +27,7 @@ using Microsoft::WRL::ComPtr;
 
 const std::wstring& WindowClass(); // propre à chaque bibliothèque
 inline constexpr UINT kResult = WM_APP + 1; // un travail de fond est terminé
+inline constexpr UINT kNewVersion = WM_APP + 2; // une nouvelle version est peut-être connue
 inline constexpr UINT_PTR kToastTimer = 1, kTipTimer = 2;
 
 // Mesures en DIP.
@@ -51,6 +52,7 @@ enum class Act {
     PanelExport,
     PanelRemove,
     Menu,
+    Update,
 };
 
 struct Hit {
@@ -158,6 +160,8 @@ void WithoutChanges(std::function<void()> then); // propose d'abord d'enregistre
 void PickCover();
 void SaveBook(std::function<void()> then = {});
 void RemoveBook();
+void WatchUpdates();
+void SearchUpdate();
 void MoreMenu(D2D1_RECT_F anchor);
 void ExportMenu(std::vector<std::wstring> ids, D2D1_RECT_F anchor);
 const Book* Selected();

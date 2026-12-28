@@ -3,7 +3,7 @@
   #define SourceRoot AddBackslash(SourcePath) + ".."
 #endif
 #ifndef AppVersion
-  #define AppVersion "1.1.0"
+  #define AppVersion "1.2.0"
 #endif
 #ifndef ExePath
   #define ExePath SourceRoot + "\dist\Velin.exe"
@@ -63,6 +63,10 @@ Name: "{userprograms}\Vélin"; Filename: "{app}\Velin.exe"
 Name: "{userdesktop}\Vélin"; Filename: "{app}\Velin.exe"; Tasks: desktopicon; Check: Fresh
 
 [Registry]
+; Date de la dernière recherche de mise à jour, écrite par l'application.
+Root: HKCU; Subkey: "Software\Masafir"; Flags: dontcreatekey uninsdeletekeyifempty
+Root: HKCU; Subkey: "Software\Masafir\Updates"; Flags: dontcreatekey uninsdeletekeyifempty
+Root: HKCU; Subkey: "Software\Masafir\Updates\Velin"; Flags: dontcreatekey uninsdeletekey
 ; Proposé dans « Ouvrir avec », sans remplacer le lecteur par défaut.
 Root: HKCU; Subkey: "Software\Classes\Velin.Book"; ValueType: string; ValueData: "Livre"; Tasks: openwith; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\Velin.Book\DefaultIcon"; ValueType: string; ValueData: """{app}\Velin.exe"",0"; Tasks: openwith

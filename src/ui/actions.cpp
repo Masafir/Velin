@@ -325,20 +325,33 @@ void RemoveBook() {
     Refresh();
 }
 
+constexpr update::Product kProduct{L"Vélin", L"Velin", VELIN_VERSION};
+
+void WatchUpdates() {
+    update::Watch(app->hwnd, kNewVersion, kProduct);
+}
+
+void SearchUpdate() {
+    if (update::Check(app->hwnd, kProduct))
+        WithoutChanges([] {
+            update::InstallOnExit();
+            DestroyWindow(app->hwnd);
+        });
+}
+
 void MoreMenu(D2D1_RECT_F anchor) {
     HMENU menu = CreatePopupMenu();
-    AppendMenuW(menu, MF_STRING, 1, L"Rechercher une mise à jour…");
+    update::AddToMenu(menu, 1, 3, kProduct);
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING | MF_GRAYED, 2, L"Vélin " VELIN_VERSION);
     POINT p{Px(anchor.right), Px(anchor.bottom + 4)};
     ClientToScreen(app->hwnd, &p);
     const int pick = TrackPopupMenuEx(menu, TPM_RETURNCMD | TPM_NONOTIFY | TPM_RIGHTALIGN | TPM_TOPALIGN, p.x, p.y, app->hwnd, nullptr);
     DestroyMenu(menu);
-    if (pick == 1 && update::Check(app->hwnd, {L"Vélin", L"Velin", VELIN_VERSION}))
-        WithoutChanges([] {
-            update::InstallOnExit();
-            DestroyWindow(app->hwnd);
-        });
+    if (pick == 1)
+        SearchUpdate();
+    else if (pick == 3)
+        update::SetDaily(kProduct, !update::Daily(kProduct));
 }
 
 void ExportMenu(std::vector<std::wstring> ids, D2D1_RECT_F anchor) {
